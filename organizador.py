@@ -49,5 +49,5 @@ for arquivo in os.listdir(pasta_downloads):
             print(f"Arquivo movido: {arquivo} ---> {nome_pasta_destino}")
     # Dica: "Como separar o nome do arquivo da extensão usando os.path.splitext?"
     
-    
+    print("projeto finalizado!")
     # Dica: "Se a extensão estiver nas minhas regras, como eu crio a pasta destino (se ela não existir) e movo o arquivo usando shutil.move?"
