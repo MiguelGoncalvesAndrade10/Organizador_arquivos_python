@@ -1,53 +1,55 @@
 import os
 import shutil
 
-# 1. Defina as pastas
-pasta_downloads = r"C:\Users\migue\organizador_arquivos\pasta_teste""" # Mude para o caminho real da sua pasta
-
-# 2. Defina as regras (Dicionário: Extensão -> Pasta Destino)
-regras = {
-    ".pdf": "Documentos",
-    ".jpg": "Imagens",
-    ".png": "Imagens",
-    ".mp4": "Videos",
-    ".exe": "Instaladores",
-    ".txt": "Texto",
-    ".pptx": "Apresentação"
-}
-
-# 3. A Lógica (O loop)
-# Dica para pesquisar na IA: "Como listar todos os arquivos de uma pasta em Python usando os.listdir?"
-for arquivo in os.listdir(pasta_downloads):
-    # 3. A Lógica (O loop)
-    # Pega o caminho completo do arquivo (ex: C:\pasta_teste\boleto.pdf)
-    caminho_completo = os.path.join(pasta_downloads, arquivo)
+# 1. Colocamos tudo dentro de uma "caixa" chamada função
+def organizar_arquivos(pasta_alvo):
     
-    # Fazemos um if para ignorar pastas, queremos que o bot mova apenas arquivos!
-    if os.path.isfile(caminho_completo):
+    regras = {
+        ".pdf": "Documentos",
+        ".jpg": "Imagens",
+        ".png": "Imagens",
+        ".mp4": "Videos",
+        ".exe": "Instaladores"
+    }
+    
+    arquivos_movidos = 0 # Um contador para o nosso relatório final
+    
+    print("🤖 Iniciando a faxina...\n")
+
+    for arquivo in os.listdir(pasta_alvo):
+        caminho_completo = os.path.join(pasta_alvo, arquivo)
         
-        # A mágica do split: corta o nome em dois pedaços.
-        # "boleto.pdf" vira -> nome="boleto" e extensao=".pdf"
-        nome, extensao = os.path.splitext(arquivo)
-        
-        # O bot pergunta: "Essa extensão está no meu dicionário de regras?"
-        if extensao in regras:
+        if os.path.isfile(caminho_completo):
+            nome, extensao = os.path.splitext(arquivo)
             
-            # Pega o nome da pasta que definimos (ex: "Documentos")
-            nome_pasta_destino = regras[extensao]
+            # Melhoria: Força a extensão a ficar minúscula (ex: .JPG vira .jpg)
+            extensao = extensao.lower()
             
-            # Cria o caminho completo para a nova pasta
-            caminho_destino = os.path.join(pasta_downloads, nome_pasta_destino)
+            # Melhoria: Se conhecer a regra, usa ela. Se não, manda pra "Outros"
+            if extensao in regras:
+                nome_pasta_destino = regras[extensao]
+            else:
+                nome_pasta_destino = "Outros"
+                
+            caminho_destino = os.path.join(pasta_alvo, nome_pasta_destino)
             
-            # Se a pasta "Documentos" ainda não existir, o bot cria ela na hora!
             if not os.path.exists(caminho_destino):
                 os.mkdir(caminho_destino)
             
-            # Ação final: Move o arquivo do caminho antigo para a pasta nova
-            shutil.move(caminho_completo, caminho_destino)
+            # Melhoria: Checa se o arquivo já existe lá dentro antes de mover
+            caminho_final_arquivo = os.path.join(caminho_destino, arquivo)
             
-            # Um printzinho só pra gente ver no terminal o que ele fez
-            print(f"Arquivo movido: {arquivo} ---> {nome_pasta_destino}")
-    # Dica: "Como separar o nome do arquivo da extensão usando os.path.splitext?"
-    
-    print("projeto finalizado!")
-    # Dica: "Se a extensão estiver nas minhas regras, como eu crio a pasta destino (se ela não existir) e movo o arquivo usando shutil.move?"
+            if not os.path.exists(caminho_final_arquivo):
+                shutil.move(caminho_completo, caminho_destino)
+                print(f"✅ Movido: {arquivo} ---> {nome_pasta_destino}")
+                arquivos_movidos += 1
+            else:
+                print(f"⚠️ Ignorado (Já existe): {arquivo}")
+
+    # Relatório final
+    print(f"\n🚀 Faxina concluída! {arquivos_movidos} arquivos foram organizados.")
+
+# --- Área de Execução ---
+# É aqui que você chama o seu robô para trabalhar
+minha_pasta = r"C:\Caminho\Para\Sua\pasta_teste"
+organizar_arquivos(minha_pasta)
