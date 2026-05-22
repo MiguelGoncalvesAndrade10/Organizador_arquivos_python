@@ -1,0 +1,122 @@
+/*
+Exercicio 04 - SELECT ATÉ HAVING
+
+Nome: Miguel Gonçalves Andrade
+Diego Augusto
+Luiz Eduardo
+*/
+
+-- 1)
+SELECT 
+    C.cliente,
+    SUM(P.vlrtotal_pedido) AS 'Total' 
+FROM 
+    cliente C 
+INNER JOIN 
+    pedido P ON C.codcliente = P.codcliente 
+WHERE 
+    C.pais = 'Germany' 
+GROUP BY 
+    C.cliente 
+HAVING 
+    SUM(P.vlrtotal_pedido) > 1100;
+
+-- 2)
+SELECT 
+    C.categoria,
+    P.produto,
+    AVG(PD.preco_unit * PD.qtde) AS Media 
+FROM 
+    categoria C 
+INNER JOIN 
+    produto P ON C.codcategoria = P.codcategoria 
+INNER JOIN 
+    pedido_detalhe PD ON P.codproduto = PD.codproduto 
+INNER JOIN 
+    pedido PU ON PD.codpedido = PU.codpedido 
+WHERE 
+    YEAR(PU.dt_pedido) = 1997 
+GROUP BY 
+    C.categoria, 
+    P.produto 
+HAVING 
+    AVG(PD.preco_unit * PD.qtde) > 1000 
+ORDER BY 
+    Media;
+
+-- 3)
+SELECT 
+    C.pais AS 'País',
+    Cat.categoria AS 'Categoria',
+    SUM(PD.preco_unit * PD.qtde) AS 'Total Gasto'
+FROM 
+    cliente C
+INNER JOIN 
+    pedido P ON C.codcliente = P.codcliente
+INNER JOIN 
+    pedido_detalhe PD ON P.codpedido = PD.codpedido
+INNER JOIN 
+    produto Prod ON PD.codproduto = Prod.codproduto
+INNER JOIN 
+    Categoria Cat ON Prod.codcategoria = Cat.codcategoria
+WHERE 
+    YEAR(P.dt_pedido) = 1997 
+    AND MONTH(P.dt_pedido) = 3
+GROUP BY 
+    C.pais, 
+    Cat.categoria
+HAVING 
+    SUM(PD.preco_unit * PD.qtde) < 100
+ORDER BY 
+    C.pais;
+
+
+-- 4)
+
+
+
+-- 5)
+
+
+
+-- 6)
+
+
+
+-- 7)
+
+
+
+-- 8)
+
+
+
+-- 9)
+
+
+
+-- 10)
+
+
+
+-- 11)
+
+
+
+-- 12)
+
+
+
+-- 13)
+
+
+
+-- 14)
+
+
+
+-- 15)
+
+
+
+-- 16)
